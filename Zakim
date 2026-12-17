@@ -577,7 +577,7 @@ sub on_names {
   
   $::Connecting=0;
 
-  unless ($nick eq $self->nick && $equals eq '=') {
+  unless ($nick eq $self->nick && $equals =~ /^[=@*]$/) {
       print "on_names: received nick=$nick$equals\n";
       return;
   }
